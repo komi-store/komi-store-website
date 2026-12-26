@@ -33,6 +33,36 @@
         }, { passive: true });
     }
 
+    /* ─── Small-screen Menu ─── */
+    const menuBtn = document.getElementById('menuToggle');
+    const menu = document.getElementById('siteNav');
+    if (bar && menuBtn && menu) {
+        bar.classList.add('has-menu');
+        const isOpen = () => bar.classList.contains('menu-open');
+        const setOpen = open => {
+            bar.classList.toggle('menu-open', open);
+            menuBtn.setAttribute('aria-expanded', String(open));
+        };
+        menuBtn.addEventListener('click', () => setOpen(!isOpen()));
+        menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+        document.addEventListener('click', e => {
+            if (isOpen() && !menu.contains(e.target) && !menuBtn.contains(e.target)) setOpen(false);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && isOpen()) { setOpen(false); menuBtn.focus(); }
+        });
+        const onFocusOut = e => {
+            const to = e.relatedTarget;
+            if (isOpen() && to && !menu.contains(to) && !menuBtn.contains(to)) setOpen(false);
+        };
+        menu.addEventListener('focusout', onFocusOut);
+        menuBtn.addEventListener('focusout', onFocusOut);
+        const wide = window.matchMedia('(min-width: 961px)');
+        const onWide = e => { if (e.matches) setOpen(false); };
+        if (wide.addEventListener) wide.addEventListener('change', onWide);
+        else if (wide.addListener) wide.addListener(onWide);
+    }
+
     /* ─── Smooth Anchor Scroll ─── */
     document.querySelectorAll('a[href^="/#"], a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {

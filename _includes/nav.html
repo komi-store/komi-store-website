@@ -5,12 +5,16 @@
             <span>Komi Store</span>
         </a>
         <div class="top-bar__actions">
-            <ul class="top-bar__nav">
+            <button class="icon-btn menu-toggle" id="menuToggle" type="button" title="Menu" aria-label="Menu" aria-expanded="false" aria-controls="siteNav">
+                <svg class="m-icon m-open" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+                <svg class="m-icon m-close" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+            <ul class="top-bar__nav" id="siteNav">
                 <li><a href="/features/">Features</a></li>
                 <li><a href="/download/">Download</a></li>
                 <li><a href="/blog/">Blog</a></li>
             </ul>
-            <a href="/blog/" class="icon-btn" title="Blog" aria-label="Blog">
+            <a href="/blog/" class="icon-btn icon-btn--blog" title="Blog" aria-label="Blog">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4a1 1 0 0 0-1-1zm-1 16H5V5h14v14zM7 8h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>
             </a>
             <a href="https://github.com/komi-store/komi-store" class="icon-btn" title="GitHub" aria-label="GitHub repository" target="_blank" rel="noopener">
