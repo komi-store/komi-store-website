@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    # The Ruby version GitHub Pages builds with is not available for ubuntu-26.04.
+    runs-on: ubuntu-24.04
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/.github/pages/Gemfile
       JEKYLL_ENV: production
