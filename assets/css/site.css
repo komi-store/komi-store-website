@@ -255,6 +255,46 @@ body::before {
 
 .icon-btn svg { width: 22px; height: 22px; }
 
+/* ─── Small-screen menu ───
+   Wide screens show the text nav, so the Blog icon would repeat it.
+   At 960px and less the text nav is hidden. With JS, a menu button opens
+   it as a panel. Without JS, the Blog icon stays as before. */
+.menu-toggle { display: none; }
+.menu-toggle .m-close { display: none; }
+.menu-toggle[aria-expanded="true"] .m-open { display: none; }
+.menu-toggle[aria-expanded="true"] .m-close { display: block; }
+
+@media (min-width: 961px) {
+    .icon-btn--blog { display: none; }
+}
+
+@media (max-width: 960px) {
+    .top-bar.has-menu .menu-toggle { display: inline-flex; }
+    .top-bar.has-menu .icon-btn--blog { display: none; }
+    .top-bar.menu-open .top-bar__nav {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        position: absolute;
+        top: 100%;
+        right: 16px;
+        min-width: 200px;
+        max-height: calc(100vh - var(--announce-height) - var(--top-bar-height) - 24px);
+        max-height: calc(100dvh - var(--announce-height) - var(--top-bar-height) - 24px);
+        overflow-y: auto;
+        margin: 8px 0 0;
+        padding: 8px;
+        background: var(--surface);
+        border: var(--bw-panel) solid var(--ink);
+        box-shadow: var(--sh-panel);
+    }
+    .top-bar.menu-open .top-bar__nav a {
+        display: block;
+        padding: 12px 14px;
+        font-size: 1rem;
+    }
+}
+
 /* Theme toggle */
 .theme-toggle .t-icon {
     position: absolute;
